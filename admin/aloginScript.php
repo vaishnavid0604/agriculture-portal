@@ -11,8 +11,10 @@ if(isset($_POST ['adminlogin'])) {
   //$farmer_password=SHA1($farmer_password);
 
 
-  $adminquery = "SELECT * from `admin` where admin_name='".$aname."' and admin_password='".$apassword."' ";
-  $result = mysqli_query($conn, $adminquery);
+  $stmt = mysqli_prepare($conn, "SELECT * from `admin` where admin_name=? and admin_password=?");
+  mysqli_stmt_bind_param($stmt, "ss", $aname, $apassword);
+  mysqli_stmt_execute($stmt);
+  $result = mysqli_stmt_get_result($stmt);
   $rowcount=mysqli_num_rows($result);
   
 
